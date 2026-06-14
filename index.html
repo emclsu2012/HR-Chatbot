@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preface - HR Policy Assistant</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@n8n/chat@1.22.0/dist/style.css">
+    
+    <style>
+        /* Forces the container layout to span the exact full page viewport */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f8fafc;
+            overflow: hidden;
+        }
+
+        /* Target chat element mapped to 100% dimensions */
+        #n8n-chat {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* =========================================================
+           @n8n/chat CSS Customization Variables
+           Customizing colors and aesthetics to match Preface UI 
+           =========================================================
+        */
+        :root {
+            --n8n-chat-primary-color: #1e293b;          /* Corporate slate primary */
+            --n8n-chat-primary-hover: #0f172a;          /* Darker slate hover state */
+            --n8n-chat-text-color: #334155;             /* Readable body text color */
+            
+            /* Backgrounds and Overlays */
+            --n8n-chat-bg-color: #ffffff;               /* Pure white container backing */
+            --n8n-chat-welcome-screen-bg: #f8fafc;      /* Subtle off-white welcome state */
+            
+            /* Bot and User message bubbles styling */
+            --n8n-chat-bot-message-bg: #f1f5f9;         /* Very soft grey for HR agent replies */
+            --n8n-chat-bot-message-text: #1e293b;
+            --n8n-chat-user-message-bg: #1e293b;        /* Slate container for human input */
+            --n8n-chat-user-message-text: #ffffff;
+            
+            /* Input & Action Panel adjustments */
+            --n8n-chat-input-bg: #ffffff;
+            --n8n-chat-input-border: #e2e8f0;
+            --n8n-chat-input-placeholder-color: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="n8n-chat"></div>
+
+    <script type="module">
+        // Importing createChat explicitly from the jsDelivr ESM bundle
+        import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat@1.22.0/+esm';
+
+        createChat({
+            /* Target DOM Element Configuration */
+            target: '#n8n-chat',
+            mode: 'fullscreen', // Ensures full screen canvas rendering 
+            
+            /* n8n Webhook Configuration (Replace with your actual execution URL) */
+            webhookUrl: 'https://eming.app.n8n.cloud/webhook/786d16cf-b30e-45ec-9393-83ee633c645f/chat', 
+            webhookConfig: {
+                method: 'POST',
+                headers: {}
+            },
+
+            /* Data Mapping Keys for AI Agent/Memory Nodes */
+            chatInputKey: 'chatInput',
+            chatSessionKey: 'sessionId',
+            loadPreviousSession: true, // Restores conversation history seamlessly
+
+            /* Feature Toggles */
+            enableStreaming: false,    // Set to false per specification requirements
+            allowFileUploads: false,   // Can be toggled to true if uploading documents is allowed
+            allowedFilesMimeTypes: 'image/*,application/pdf',
+
+            /* Localization & Branding Content Assets */
+            defaultLanguage: 'en',
+            showWelcomeScreen: true,
+            
+            initialMessages: [
+                'Welcome to the Preface HR Portal. 👋',
+                'I can help you navigate employee handbooks, leave management systems, expense guidelines, and other internal policies. How can I assist you today?'
+            ],
+
+            i18n: {
+                en: {
+                    title: 'Preface HR Assistant',
+                    subtitle: 'Ask your questions regarding our corporate policies, benefits, and handbooks.',
+                    inputPlaceholder: 'Type your policy query here...',
+                    getStartedButton: 'Start Discussion'
+                }
+            }
+        });
+    </script>
+</body>
+</html>
